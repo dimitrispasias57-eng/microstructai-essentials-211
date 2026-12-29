@@ -60,8 +60,7 @@ def compute(request):
     if not engine.analysis_lock.acquire(timeout=12):
         raise ValueError("Another analysis is running. Please retry in a moment.")
     try:
-        if mode=="pro":low,high,limit=1,60,32*1048576 if config.get("input")=="video" else 8*1048576
-    if config.get("studio"):
+        if config.get("studio"):
             import studio
             decision=request.get("decision")
             if decision is not None and (not isinstance(decision,dict) or len(str(decision))>2800000):
