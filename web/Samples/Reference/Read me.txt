@@ -1,0 +1,1 @@
+Synthetic arithmetic check only. These sequences reuse source imagery for known changes and are not independent validation. Run each group separately at 1 fps in Automatic EMBIO. Save the negative and positive JSON references. Open Test, load both references, and inspect adjusted bright gap coverage.
