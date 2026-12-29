@@ -44,7 +44,7 @@ function wire211(d){
  const ref=d.reference,adj=d.meta.referenceResult;
  const refUI=ref?`<details class="block" id="ref211" ${adj?'open':''}><summary>Aggregation calibration · optional</summary>
  <p>Run a matched negative control first and save its reference here. Repeat for a positive control if available. Then open the test recording and load the reference files below. Match the method, number of frames, timing, crop, optics and preprocessing.</p>
- <p>We compare median bright gap coverage in the last three frames with the first three. Subtract the negative change to correct drift. Divide by the positive minus negative change for a relative percentage. The original aggregation indices stay unchanged.</p>
+ <p>We compare median bright gap coverage in the last three frames with the first three. Subtract the negative change to correct drift. Divide by the positive minus negative change for a relative percentage. The original aggregation indices stay unchanged. For the built-in examples, use the three practice buttons in Automatic EMBIO. Downloaded images opened manually use the regular upload workflow.</p>
  <div class="actions">${json(ref,'Gap-reference-'+ref.source.slice(0,8),'Save this run as reference')}${adj?json(d.calibration211,'Gap-settings','Save calibration'):''}</div>
  <p>Current change <b>${fmt(ref.delta)} percentage points</b>. Whole-run SD ${fmt(ref.noise)} pp.</p>
  ${adj?`<div class="hint">Corrected change <b>${fmt(adj.adjusted)} pp</b> · Relative change ${adj.relative==null?'unavailable':fmt(adj.relative)+'%'} · ${esc(adj.confidence)}. Exploratory, not a biological percentage.</div>`:''}
@@ -88,7 +88,7 @@ function wire211(d){
  }
  if(ref)$('#compare211').onchange=()=>{
   const how=$('#compare211').value;
-  $('#refLoad').innerHTML=['off','keep'].includes(how)?'':field('negative',how==='saved'?'Saved settings JSON':'Negative reference JSON','.json')+(how==='both'?field('positive','Positive reference JSON','.json'):'')+tick('confirm211','I checked matching acquisition and independent controls.',true)
+  $('#refLoad').innerHTML=['off','keep'].includes(how)?'':field('negative',how==='saved'?'Saved settings JSON':'Negative reference JSON','.json')+(how==='both'?field('positive','Positive reference JSON','.json'):'')+tick('confirm211',d.demo?'Practice only. I understand the examples reuse synthetic images and test the calculation only.':'I checked matching acquisition and independent controls.',true)
  }
  async function apply(reset){
   const el=$('#msg211'),form=$('#filter211'),token=++seq,old=st
@@ -101,7 +101,7 @@ function wire211(d){
     async function read(id){const file=$('#f'+id).files[0];if(!file||file.size>3000)throw Error('Choose a small reference JSON.');return JSON.parse(await file.text())}
     if(how==='keep')report.reference=d.calibration211
     if(['both','neg','saved'].includes(how)){
-     const a=await read('negative')
+     const a=await read('negative');if(how==='saved'&&!a.negative)throw Error('Choose a saved calibration rather than a single reference.')
      report.reference={negative:how==='saved'?a.negative:a,positive:how==='saved'?a.positive:how==='both'?await read('positive'):null,confirmed:$('#confirm211').checked}
     }
    }
