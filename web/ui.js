@@ -210,6 +210,7 @@ function downloads(d){
  <button class="link" data-nav="home">Start over</button></div>`
 }
 function result(){
+ delete st.inspect211;
  stop();const {d,m,i,j,q}=st,len=d.rows.length,temporal=d.rows[0].t!=null;
  page(`<button class="back noprint" data-task="${d.meta.view==='embio'?'embio':m}">← Change input</button>
  <div class="between"><h1>${d.demo&&st.key?names[st.key]:d.title}</h1>${switches()}</div><div class="row lead"><span class="pill">${d.demo?'Practice · '+d.title:'Cloud analysis · Research only'}</span>${d.meta.fps?fmt(d.meta.fps)+' fps':''}${d.meta.width?d.meta.width+' × '+d.meta.height+' px':''}${d.meta.review?'Reviewed by '+esc(d.meta.review.code):''}</div>
@@ -245,7 +246,7 @@ function result(){
 }
 function position(){return (st.d.meta.view==='piv'?'Pair ':'Frame ')+(st.i+1)+' of '+st.d.rows.length+' · '+fmt(st.d.rows[st.i].t)+' s'}
 function move(i){
- if(st.inspect211)st.inspect211(i);
+ if(st.inspect211 && $('#reason211'))st.inspect211(i);
  if(!$('#position')){st.i=i;$('#pictures').innerHTML=panes();$('#metrics').innerHTML=metrics();return}
  st.i=i;$('#position').textContent=position();$('#curve').innerHTML=curve();$('#slider').value=i;$('#pictures').innerHTML=panes();$('#metrics').innerHTML=metrics()
 }
